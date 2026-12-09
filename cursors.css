@@ -1,0 +1,87 @@
+:root {
+  --cursor-dir: "/cursors/bibata";
+}
+
+body {
+  cursor: url("var(--cursor-dir)/default.png") 4 4, auto;
+}
+
+/* Links, buttons, and interactive controls */
+a,
+button,
+[role="button"],
+summary,
+label[for],
+select {
+  cursor: url("var(--cursor-dir)/pointer.png") 10 4, pointer;
+}
+
+/* Text selection */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+textarea,
+[contenteditable="true"] {
+  cursor: url("var(--cursor-dir)/text.png") 16 16, text;
+}
+
+/* Disabled controls */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  cursor: url("var(--cursor-dir)/not-allowed.png") 16 16, not-allowed;
+}
+
+/* Help / tooltips */
+[title],
+.help-cursor {
+  cursor: url("var(--cursor-dir)/help.png") 16 16, help;
+}
+
+/* Drag-and-drop & resizing */
+.draggable {
+  cursor: url("var(--cursor-dir)/grab.png") 16 16, grab;
+}
+
+.draggable:active,
+.dragging {
+  cursor: url("var(--cursor-dir)/grabbing.png") 16 16, grabbing;
+}
+
+.move-handle {
+  cursor: url("var(--cursor-dir)/move.png") 16 16, move;
+}
+
+.resize-ew {
+  cursor: url("var(--cursor-dir)/ew-resize.png") 16 16, ew-resize;
+}
+
+.resize-ns {
+  cursor: url("var(--cursor-dir)/ns-resize.png") 16 16, ns-resize;
+}
+
+.resize-nwse {
+  cursor: url("var(--cursor-dir)/nwse-resize.png") 16 16, nwse-resize;
+}
+
+.resize-nesw {
+  cursor: url("var(--cursor-dir)/nesw-resize.png") 16 16, nesw-resize;
+}
+
+/* Zoom & crosshair tools */
+.zoom-in {
+  cursor: url("var(--cursor-dir)/zoom-in.png") 16 16, zoom-in;
+}
+
+.zoom-out {
+  cursor: url("var(--cursor-dir)/zoom-out.png") 16 16, zoom-out;
+}
+
+.crosshair {
+  cursor: url("var(--cursor-dir)/crosshair.png") 16 16, crosshair;
+}
