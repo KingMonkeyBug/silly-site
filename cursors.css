@@ -1,83 +1,196 @@
+/* ==========================================================================
+   BASE & STANDARD INTERACTIVE ELEMENTS
+   ========================================================================== */
+
 body {
-  cursor: url("/silly-site/cursors/bibata/default.png") 4 4, auto;
+  cursor: url("/silly-site/cursors/bibata/left_ptr.png") 4 4, auto;
 }
 
-/* Links, buttons, and interactive controls */
+/* Links, buttons, and clickable controls */
 a,
 button,
 [role="button"],
 summary,
 label[for],
-select {
-  cursor: url("/silly-site/cursors/bibata/pointer.png") 10 4, pointer;
+select,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: url("/silly-site/cursors/bibata/hand2.png") 10 4, pointer;
 }
 
-/* Text selection */
+/* Text inputs & selectable text */
 input[type="text"],
 input[type="search"],
 input[type="email"],
 input[type="password"],
 input[type="url"],
 input[type="number"],
+input[type="tel"],
 textarea,
-[contenteditable="true"] {
-  cursor: url("/silly-site/cursors/bibata/text.png") 16 16, text;
+[contenteditable="true"],
+.cursor-text {
+  cursor: url("/silly-site/cursors/bibata/xterm.png") 16 16, text;
 }
 
-/* Disabled controls */
+.cursor-vertical-text {
+  cursor: url("/silly-site/cursors/bibata/vertical-text.png") 16 16, vertical-text;
+}
+
+/* Disabled elements */
 button:disabled,
 input:disabled,
 select:disabled,
 textarea:disabled,
-[aria-disabled="true"] {
-  cursor: url("/silly-site/cursors/bibata/not-allowed.png") 16 16, not-allowed;
+[aria-disabled="true"],
+.cursor-not-allowed {
+  cursor: url("/silly-site/cursors/bibata/crossed_circle.png") 16 16, not-allowed;
 }
 
 /* Help / tooltips */
 [title],
-.help-cursor {
-  cursor: url("/silly-site/cursors/bibata/help.png") 16 16, help;
+abbr[title],
+.cursor-help {
+  cursor: url("/silly-site/cursors/bibata/question_arrow.png") 4 4, help;
 }
 
-/* Drag-and-drop & resizing */
-.draggable {
-  cursor: url("/silly-site/cursors/bibata/grab.png") 16 16, grab;
+/* ==========================================================================
+   DRAG, DROP & GRABBING
+   ========================================================================== */
+
+.cursor-grab,
+[draggable="true"] {
+  cursor: url("/silly-site/cursors/bibata/hand1.png") 16 16, grab;
 }
 
-.draggable:active,
-.dragging {
+.cursor-grabbing,
+.cursor-grab:active,
+[draggable="true"]:active {
   cursor: url("/silly-site/cursors/bibata/grabbing.png") 16 16, grabbing;
 }
 
-.move-handle {
+.cursor-move {
   cursor: url("/silly-site/cursors/bibata/move.png") 16 16, move;
 }
 
-.resize-ew {
-  cursor: url("/silly-site/cursors/bibata/ew-resize.png") 16 16, ew-resize;
+.cursor-pointer-move {
+  cursor: url("/silly-site/cursors/bibata/pointer-move.png") 4 4, move;
 }
 
-.resize-ns {
-  cursor: url("/silly-site/cursors/bibata/ns-resize.png") 16 16, ns-resize;
+.cursor-copy,
+.cursor-dnd-copy {
+  cursor: url("/silly-site/cursors/bibata/copy.png") 4 4, copy;
 }
 
-.resize-nwse {
-  cursor: url("/silly-site/cursors/bibata/nwse-resize.png") 16 16, nwse-resize;
+.cursor-alias,
+.cursor-link {
+  cursor: url("/silly-site/cursors/bibata/link.png") 4 4, alias;
 }
 
-.resize-nesw {
-  cursor: url("/silly-site/cursors/bibata/nesw-resize.png") 16 16, nesw-resize;
+.cursor-dnd-link {
+  cursor: url("/silly-site/cursors/bibata/dnd-link.png") 4 4, alias;
 }
 
-/* Zoom & crosshair tools */
-.zoom-in {
+.cursor-dnd-ask {
+  cursor: url("/silly-site/cursors/bibata/dnd-ask.png") 4 4, help;
+}
+
+.cursor-no-drop {
+  cursor: url("/silly-site/cursors/bibata/dnd_no_drop.png") 4 4, no-drop;
+}
+
+/* ==========================================================================
+   WINDOW & PANEL RESIZING (EDGES & CORNERS)
+   ========================================================================== */
+
+/* Horizontal & Vertical resize */
+.cursor-ew-resize {
+  cursor: url("/silly-site/cursors/bibata/sb_h_double_arrow.png") 16 16, ew-resize;
+}
+
+.cursor-ns-resize {
+  cursor: url("/silly-site/cursors/bibata/sb_v_double_arrow.png") 16 16, ns-resize;
+}
+
+/* Diagonal resize */
+.cursor-nwse-resize {
+  cursor: url("/silly-site/cursors/bibata/bd_double_arrow.png") 16 16, nwse-resize;
+}
+
+.cursor-nesw-resize {
+  cursor: url("/silly-site/cursors/bibata/fd_double_arrow.png") 16 16, nesw-resize;
+}
+
+/* Specific edges & corners (great for custom window/modal splitters) */
+.cursor-n-resize  { cursor: url("/silly-site/cursors/bibata/top_side.png") 16 4, n-resize; }
+.cursor-s-resize  { cursor: url("/silly-site/cursors/bibata/bottom_side.png") 16 28, s-resize; }
+.cursor-e-resize  { cursor: url("/silly-site/cursors/bibata/right_side.png") 28 16, e-resize; }
+.cursor-w-resize  { cursor: url("/silly-site/cursors/bibata/left_side.png") 4 16, w-resize; }
+
+.cursor-nw-resize { cursor: url("/silly-site/cursors/bibata/top_left_corner.png") 4 4, nw-resize; }
+.cursor-ne-resize { cursor: url("/silly-site/cursors/bibata/top_right_corner.png") 28 4, ne-resize; }
+.cursor-sw-resize { cursor: url("/silly-site/cursors/bibata/bottom_left_corner.png") 4 28, sw-resize; }
+.cursor-se-resize { cursor: url("/silly-site/cursors/bibata/bottom_right_corner.png") 28 28, se-resize; }
+
+/* ==========================================================================
+   CANVAS, ZOOM, SELECTION & MISC TOOLS
+   ========================================================================== */
+
+.cursor-crosshair {
+  cursor: url("/silly-site/cursors/bibata/crosshair.png") 16 16, crosshair;
+}
+
+.cursor-tcross {
+  cursor: url("/silly-site/cursors/bibata/tcross.png") 16 16, crosshair;
+}
+
+.cursor-cell,
+.cursor-plus {
+  cursor: url("/silly-site/cursors/bibata/plus.png") 16 16, cell;
+}
+
+.cursor-zoom-in {
   cursor: url("/silly-site/cursors/bibata/zoom-in.png") 16 16, zoom-in;
 }
 
-.zoom-out {
+.cursor-zoom-out {
   cursor: url("/silly-site/cursors/bibata/zoom-out.png") 16 16, zoom-out;
 }
 
-.crosshair {
-  cursor: url("/silly-site/cursors/bibata/crosshair.png") 16 16, crosshair;
+.cursor-context-menu {
+  cursor: url("/silly-site/cursors/bibata/context-menu.png") 4 4, context-menu;
+}
+
+.cursor-pencil {
+  cursor: url("/silly-site/cursors/bibata/pencil.png") 4 28, crosshair;
+}
+
+.cursor-pin {
+  cursor: url("/silly-site/cursors/bibata/pin.png") 16 16, pointer;
+}
+
+.cursor-person {
+  cursor: url("/silly-site/cursors/bibata/person.png") 16 16, pointer;
+}
+
+.cursor-right-ptr {
+  cursor: url("/silly-site/cursors/bibata/right_ptr.png") 28 4, auto;
+}
+
+.cursor-center-ptr {
+  cursor: url("/silly-site/cursors/bibata/center_ptr.png") 16 4, auto;
+}
+
+/* ==========================================================================
+   LOADING / BUSY STATES (STATIC FALLBACKS)
+   ========================================================================== */
+
+.cursor-progress {
+  cursor: url("/silly-site/cursors/bibata/left_ptr_watch-01.png") 4 4, progress;
+}
+
+.cursor-wait {
+  cursor: url("/silly-site/cursors/bibata/wait-01.png") 16 16, wait;
 }

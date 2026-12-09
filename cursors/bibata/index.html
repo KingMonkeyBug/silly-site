@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursors</title>
+</head>
+<body>
+
+<div id="imageContainer"></div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        fetch('cursor.txt')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Could not find cursor.txt');
+                }
+                return response.text();
+            })
+            .then(textData => {
+                const container = document.getElementById('imageContainer');
+                
+                // Split file text into lines, clean up whitespace, remove empty items
+                const urls = textData.split('\n')
+                                     .map(url => url.trim())
+                                     .filter(url => url.length > 0);
+
+                // Dynamically build and insert each image element
+                urls.forEach(url => {
+                    const img = document.createElement('img');
+                    img.src = url;
+					const fileName = filePath.split(/[\\/]/).pop();
+                    img.alt = fileName";
+                    container.appendChild(img);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching the asset file:', error);
+            });
+    });
+</script>
+
+</body>
+</html>
